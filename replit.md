@@ -59,12 +59,12 @@ This application creates a fully interactive 3D classroom environment that can b
 #### Scene Layout
 - Floor with tile grid pattern
 - Three walls (back and sides)
-- Ceiling
 - 30 student desks arranged in rows
 - Teacher's desk at front
 - Chalkboard on back wall
 - Windows on left wall with curtains
 - Bookshelf and bulletin board on right wall
+- No ceiling for better top-down viewing
 
 ## Implementation Details
 

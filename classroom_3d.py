@@ -406,7 +406,7 @@ def setup_lighting():
 def draw_classroom():
     draw_floor()
     draw_walls()
-    draw_ceiling()
+    # draw_ceiling()  # Ceiling removed for better top-down view
     
     # Teacher's desk at the front
     draw_teacher_desk(0, 0, -9)
