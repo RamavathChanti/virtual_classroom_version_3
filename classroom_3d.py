@@ -358,14 +358,14 @@ def draw_walls():
     glVertex3f(-15, 6, -12)
     glEnd()
     
-    # Left wall (with windows)
-    glColor3f(0.93, 0.91, 0.89)
-    glBegin(GL_QUADS)
-    glVertex3f(-15, 0, -12)
-    glVertex3f(-15, 0, 12)
-    glVertex3f(-15, 6, 12)
-    glVertex3f(-15, 6, -12)
-    glEnd()
+    # Left wall removed for open view
+    # glColor3f(0.93, 0.91, 0.89)
+    # glBegin(GL_QUADS)
+    # glVertex3f(-15, 0, -12)
+    # glVertex3f(-15, 0, 12)
+    # glVertex3f(-15, 6, 12)
+    # glVertex3f(-15, 6, -12)
+    # glEnd()
     
     # Right wall
     glColor3f(0.93, 0.91, 0.89)
@@ -414,24 +414,24 @@ def draw_classroom():
     # Chalkboard behind teacher's desk
     draw_chalkboard(0, 3, -11.9)
     
-    # Bookshelf on the side
-    draw_bookshelf(13, 2.3, -9)
+    # Bookshelf on the left side of the chalkboard
+    draw_bookshelf(-4, 2.3, -11)
     
-    # Bulletin board on the side wall
+    # Bulletin board on the right side wall
     draw_bulletin_board(13, 3, -3)
     
-    # Windows on the left wall
-    window_positions = [
-        (-14.9, 3.5, -6),
-        (-14.9, 3.5, 0),
-        (-14.9, 3.5, 6)
-    ]
-    for wx, wy, wz in window_positions:
-        draw_window(wx, wy, wz, 3, 3)
-        
-        # Curtains for each window
-        draw_curtain(wx - 0.05, wy + 1.5, wz - 1.3, 3.5)
-        draw_curtain(wx - 0.05, wy + 1.5, wz + 1.3, 3.5)
+    # Windows removed with left wall
+    # window_positions = [
+    #     (-14.9, 3.5, -6),
+    #     (-14.9, 3.5, 0),
+    #     (-14.9, 3.5, 6)
+    # ]
+    # for wx, wy, wz in window_positions:
+    #     draw_window(wx, wy, wz, 3, 3)
+    #     
+    #     # Curtains for each window
+    #     draw_curtain(wx - 0.05, wy + 1.5, wz - 1.3, 3.5)
+    #     draw_curtain(wx - 0.05, wy + 1.5, wz + 1.3, 3.5)
     
     # Student desks in rows
     rows = 5
