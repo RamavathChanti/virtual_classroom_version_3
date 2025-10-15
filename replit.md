@@ -62,7 +62,7 @@ This application creates a fully interactive 3D classroom environment that can b
 - 30 student desks arranged in rows
 - Teacher's desk at front
 - Chalkboard on back wall
-- Bookshelf on left side of chalkboard
+- Bookshelf on right side of classroom
 - Bulletin board on right wall
 - No ceiling for better top-down viewing
 

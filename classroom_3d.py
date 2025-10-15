@@ -414,8 +414,8 @@ def draw_classroom():
     # Chalkboard behind teacher's desk
     draw_chalkboard(0, 3, -11.9)
     
-    # Bookshelf on the left side of the chalkboard
-    draw_bookshelf(-4, 2.3, -11)
+    # Bookshelf on the right side
+    draw_bookshelf(13, 2.3, -9)
     
     # Bulletin board on the right side wall
     draw_bulletin_board(13, 3, -3)
