@@ -15,9 +15,9 @@ This application creates a fully interactive 3D classroom environment that can b
 - **Detailed Furniture Models**: All furniture rendered as 3D models with proper proportions
 
 ## Controls
-- **Left Mouse Button**: Click and drag to rotate camera
+- **Left Mouse Button**: Click and drag to rotate camera (360° horizontal, full vertical including top-down view)
 - **Scroll Wheel**: Zoom in/out
-- **Arrow Keys**: Rotate camera view
+- **Arrow Keys**: Rotate camera view (can rotate to see from directly above or below)
 - **+/= Key**: Zoom in
 - **- Key**: Zoom out
 - **ESC**: Exit application
@@ -37,6 +37,8 @@ This application creates a fully interactive 3D classroom environment that can b
 - Manages view position, rotation angles, and distance
 - Implements custom perspective and look-at transformations for headless environments
 - Supports both mouse and keyboard input
+- Full 360° rotation with ability to view from directly above (top-down) or below
+- Automatic gimbal lock prevention when viewing from extreme angles
 
 #### 3D Models
 - `draw_cube()`: Base primitive for creating furniture
@@ -91,6 +93,8 @@ The application is fully functional and running in VNC mode. The 3D classroom ca
 - Fixed headless environment compatibility by implementing custom GLU functions
 - Installed system dependencies for OpenGL support (mesa, libglvnd, X11 libraries)
 - Configured VNC workflow for desktop application display
+- Enhanced camera to allow full vertical rotation including top-down and bottom-up views
+- Implemented automatic gimbal lock prevention for extreme viewing angles
 
 ## Future Enhancements
 Potential improvements that could be added:

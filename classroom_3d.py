@@ -57,9 +57,18 @@ class Camera:
         eye_y = self.target[1] + self.distance * math.sin(math.radians(self.angle_x))
         eye_z = self.target[2] + self.distance * math.cos(math.radians(self.angle_x)) * math.sin(math.radians(self.angle_y))
         
-        look_at(eye_x, eye_y, eye_z,
-                self.target[0], self.target[1], self.target[2],
-                0, 1, 0)
+        # Adjust up vector when looking straight up or down to avoid gimbal lock
+        if abs(self.angle_x) > 85:
+            up_x = -math.sin(math.radians(self.angle_y))
+            up_y = 0
+            up_z = math.cos(math.radians(self.angle_y))
+            look_at(eye_x, eye_y, eye_z,
+                    self.target[0], self.target[1], self.target[2],
+                    up_x, up_y, up_z)
+        else:
+            look_at(eye_x, eye_y, eye_z,
+                    self.target[0], self.target[1], self.target[2],
+                    0, 1, 0)
 
 def draw_cube(width, height, depth, color):
     glColor3fv(color)
@@ -490,7 +499,7 @@ def main():
                     dx = event.pos[0] - last_mouse_pos[0]
                     dy = event.pos[1] - last_mouse_pos[1]
                     camera.angle_y += dx * 0.5
-                    camera.angle_x = max(-89, min(89, camera.angle_x + dy * 0.5))
+                    camera.angle_x = max(-90, min(90, camera.angle_x + dy * 0.5))
                     last_mouse_pos = event.pos
         
         # Keyboard controls
@@ -500,9 +509,9 @@ def main():
         if keys[pygame.K_RIGHT]:
             camera.angle_y += 2
         if keys[pygame.K_UP]:
-            camera.angle_x = min(89, camera.angle_x + 2)
+            camera.angle_x = min(90, camera.angle_x + 2)
         if keys[pygame.K_DOWN]:
-            camera.angle_x = max(-89, camera.angle_x - 2)
+            camera.angle_x = max(-90, camera.angle_x - 2)
         if keys[pygame.K_EQUALS]:
             camera.distance = max(10, camera.distance - 0.5)
         if keys[pygame.K_MINUS]:
