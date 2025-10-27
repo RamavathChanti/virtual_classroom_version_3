@@ -186,20 +186,23 @@ def draw_chair(x, y, z):
     
     glPopMatrix()
 
-def draw_student(x, y, z, animation_time, shirt_color):
+def draw_student(x, y, z, animation_time, shirt_color, is_raising_hand=False):
     glPushMatrix()
     glTranslatef(x, y + 0.6, z - 0.1)
     
+    # Torso
     glPushMatrix()
     glScalef(1.0, 1.4, 0.8)
     draw_sphere(0.2, 16, 16, shirt_color)
     glPopMatrix()
     
+    # Head
     head_bob = 0.02 * math.sin(animation_time / 300.0)
     glPushMatrix()
     glTranslatef(0, 0.4 + head_bob, 0)
     draw_sphere(0.15, 16, 16, (0.9, 0.7, 0.6))
     
+    # Hair
     glPushMatrix()
     glTranslatef(0, 0.05, 0)
     draw_sphere(0.16, 16, 16, (0.2, 0.1, 0.1))
@@ -210,19 +213,15 @@ def draw_student(x, y, z, animation_time, shirt_color):
     upper_arm_length = 0.25
     forearm_length = 0.25
 
-    # Left Arm - Corrected to rest on the desk
+    # Left Arm - (Unchanged) Resting on the desk
     glPushMatrix() 
     glTranslatef(-0.18, 0.1, 0.0) # Shoulder position
-
-    # Upper arm rotation
     glRotatef(20, 0, 0, 1) # Swing arm out slightly
     glRotatef(60, 1, 0, 0) # Rotate arm forward and down
     glPushMatrix()
     glTranslatef(0, -upper_arm_length / 2, 0)
     draw_cylinder(0.04, upper_arm_length, 8, skin_color)
     glPopMatrix()
-
-    # Forearm rotation (bends at elbow)
     glTranslatef(0, -upper_arm_length, 0)
     glRotatef(-75, 1, 0, 0) # Bend elbow up to be horizontal
     glRotatef(-10, 0, 0, 1)
@@ -230,8 +229,6 @@ def draw_student(x, y, z, animation_time, shirt_color):
     glTranslatef(0, -forearm_length / 2, 0)
     draw_cylinder(0.04, forearm_length, 8, skin_color)
     glPopMatrix()
-
-    # Hand resting on the desk
     glPushMatrix()
     glTranslatef(0, -forearm_length, 0)
     glRotatef(-15, 1, 0, 0) # Adjust hand angle to be flat
@@ -242,36 +239,58 @@ def draw_student(x, y, z, animation_time, shirt_color):
     glPopMatrix()
     glPopMatrix()
 
-    # Right Arm - Corrected to rest on the desk
+    # === MODIFIED Right Arm ===
+    # Now checks if the hand should be raised or resting
     glPushMatrix()
     glTranslatef(0.18, 0.1, 0.0) # Shoulder position
 
-    # Upper arm rotation
-    glRotatef(-20, 0, 0, 1) # Swing arm out slightly
-    glRotatef(60, 1, 0, 0) # Rotate arm forward and down
-    glPushMatrix()
-    glTranslatef(0, -upper_arm_length / 2, 0)
-    draw_cylinder(0.04, upper_arm_length, 8, skin_color)
-    glPopMatrix()
+    if is_raising_hand:
+        # --- Raised Hand Pose ---
+        glRotatef(-110, 1, 0, 0) # Rotate upper arm up
+        glRotatef(-10, 0, 0, 1)  # Swing arm out
+        glPushMatrix()
+        glTranslatef(0, -upper_arm_length / 2, 0)
+        draw_cylinder(0.04, upper_arm_length, 8, skin_color)
+        glPopMatrix()
+        
+        glTranslatef(0, -upper_arm_length, 0)
+        glRotatef(20, 1, 0, 0) # Slight elbow bend
+        glPushMatrix()
+        glTranslatef(0, -forearm_length / 2, 0)
+        draw_cylinder(0.04, forearm_length, 8, skin_color)
+        glPopMatrix()
 
-    # Forearm rotation (bends at elbow)
-    glTranslatef(0, -upper_arm_length, 0)
-    glRotatef(-75, 1, 0, 0) # Bend elbow up to be horizontal
-    glRotatef(10, 0, 0, 1)
-    glPushMatrix()
-    glTranslatef(0, -forearm_length / 2, 0)
-    draw_cylinder(0.04, forearm_length, 8, skin_color)
-    glPopMatrix()
-
-    # Hand resting on the desk
-    glPushMatrix()
-    glTranslatef(0, -forearm_length, 0)
-    glRotatef(-15, 1, 0, 0) # Adjust hand angle to be flat
-    draw_hand(0.06, 0.12, 0.02, skin_color)
-    glPopMatrix()
-    glPopMatrix()
+        glPushMatrix()
+        glTranslatef(0, -forearm_length, 0)
+        draw_hand(0.06, 0.12, 0.02, skin_color)
+        glPopMatrix()
     
-    glPopMatrix()
+    else:
+        # --- Original Resting on Desk Pose ---
+        glRotatef(-20, 0, 0, 1) # Swing arm out slightly
+        glRotatef(60, 1, 0, 0) # Rotate arm forward and down
+        glPushMatrix()
+        glTranslatef(0, -upper_arm_length / 2, 0)
+        draw_cylinder(0.04, upper_arm_length, 8, skin_color)
+        glPopMatrix()
+
+        glTranslatef(0, -upper_arm_length, 0)
+        glRotatef(-75, 1, 0, 0) # Bend elbow up to be horizontal
+        glRotatef(10, 0, 0, 1)
+        glPushMatrix()
+        glTranslatef(0, -forearm_length / 2, 0)
+        draw_cylinder(0.04, forearm_length, 8, skin_color)
+        glPopMatrix()
+
+        glPushMatrix()
+        glTranslatef(0, -forearm_length, 0)
+        glRotatef(-15, 1, 0, 0) # Adjust hand angle to be flat
+        draw_hand(0.06, 0.12, 0.02, skin_color)
+        glPopMatrix()
+
+    glPopMatrix() # End of Right Arm
+    
+    glPopMatrix() # End of Student
 
 def draw_teacher(x, y, z, animation_time, angle_y):
     glPushMatrix()
@@ -472,8 +491,39 @@ def draw_window(x, y, z):
     glTranslatef(x, y, z)
     glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
     glColor4fv((0.7, 0.85, 0.95, 0.3))
+    # Draw the glass with the transparent color
     draw_cube(width, height, 0.05, (0.7, 0.85, 0.95))
     glDisable(GL_BLEND)
+    
+    # Draw the frame (slightly thicker)
+    frame_color = (0.6, 0.6, 0.6)
+    frame_width = 0.1
+    glPushMatrix()
+    glTranslatef(0, (height/2) - (frame_width/2), 0)
+    draw_cube(width, frame_width, 0.1, frame_color) # Top frame
+    glPopMatrix()
+    glPushMatrix()
+    glTranslatef(0, -(height/2) + (frame_width/2), 0)
+    draw_cube(width, frame_width, 0.1, frame_color) # Bottom frame
+    glPopMatrix()
+    glPushMatrix()
+    glTranslatef((width/2) - (frame_width/2), 0, 0)
+    draw_cube(frame_width, height, 0.1, frame_color) # Right frame
+    glPopMatrix()
+    glPushMatrix()
+    glTranslatef(-(width/2) + (frame_width/2), 0, 0)
+    draw_cube(frame_width, height, 0.1, frame_color) # Left frame
+    glPopMatrix()
+    
+    # Draw the mullion (cross-bar)
+    glPushMatrix()
+    draw_cube(frame_width, height, 0.08, frame_color) # Vertical
+    glPopMatrix()
+    glPushMatrix()
+    glTranslatef(0, 0.2, 0)
+    draw_cube(width, frame_width, 0.08, frame_color) # Horizontal
+    glPopMatrix()
+    
     glPopMatrix()
 
 def draw_floor():
@@ -486,19 +536,21 @@ def draw_floor():
 
 def draw_walls():
     top_color, bottom_color = (0.92, 0.9, 0.88), (0.85, 0.8, 0.7)
-    divider_y, wall_x = 2.5, 15.0
+    divider_y, wall_x_right = 2.5, 15.0
     door_y_end, door_z_start, door_z_end = 3.0, 7.0, 9.0
 
-    # Back wall
+    # Back wall (z = -12)
     glColor3fv(bottom_color); glBegin(GL_QUADS); glVertex3f(-15,0,-12); glVertex3f(15,0,-12); glVertex3f(15,divider_y,-12); glVertex3f(-15,divider_y,-12); glEnd()
     glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(-15,divider_y,-12); glVertex3f(15,divider_y,-12); glVertex3f(15,6,-12); glVertex3f(-15,6,-12); glEnd()
     
-    # Right wall with doorway
-    glColor3fv(bottom_color); glBegin(GL_QUADS); glVertex3f(wall_x,0,-12); glVertex3f(wall_x,0,door_z_start); glVertex3f(wall_x,divider_y,door_z_start); glVertex3f(wall_x,divider_y,-12); glEnd()
-    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x,divider_y,-12); glVertex3f(wall_x,divider_y,door_z_start); glVertex3f(wall_x,6,door_z_start); glVertex3f(wall_x,6,-12); glEnd()
-    glColor3fv(bottom_color); glBegin(GL_QUADS); glVertex3f(wall_x,0,door_z_end); glVertex3f(wall_x,0,12); glVertex3f(wall_x,divider_y,12); glVertex3f(wall_x,divider_y,door_z_end); glEnd()
-    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x,divider_y,door_z_end); glVertex3f(wall_x,divider_y,12); glVertex3f(wall_x,6,12); glVertex3f(wall_x,6,door_z_end); glEnd()
-    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x,door_y_end,door_z_start); glVertex3f(wall_x,door_y_end,door_z_end); glVertex3f(wall_x,6,door_z_end); glVertex3f(wall_x,6,door_z_start); glEnd()
+    # Right wall with doorway (x = 15.0)
+    glColor3fv(bottom_color); glBegin(GL_QUADS); glVertex3f(wall_x_right,0,-12); glVertex3f(wall_x_right,0,door_z_start); glVertex3f(wall_x_right,divider_y,door_z_start); glVertex3f(wall_x_right,divider_y,-12); glEnd()
+    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x_right,divider_y,-12); glVertex3f(wall_x_right,divider_y,door_z_start); glVertex3f(wall_x_right,6,door_z_start); glVertex3f(wall_x_right,6,-12); glEnd()
+    glColor3fv(bottom_color); glBegin(GL_QUADS); glVertex3f(wall_x_right,0,door_z_end); glVertex3f(wall_x_right,0,12); glVertex3f(wall_x_right,divider_y,12); glVertex3f(wall_x_right,divider_y,door_z_end); glEnd()
+    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x_right,divider_y,door_z_end); glVertex3f(wall_x_right,divider_y,12); glVertex3f(wall_x_right,6,12); glVertex3f(wall_x_right,6,door_z_end); glEnd()
+    glColor3fv(top_color); glBegin(GL_QUADS); glVertex3f(wall_x_right,door_y_end,door_z_start); glVertex3f(wall_x_right,door_y_end,door_z_end); glVertex3f(wall_x_right,6,door_z_end); glVertex3f(wall_x_right,6,door_z_start); glEnd()
+
+    # --- LEFT WALL REMOVED ---
 
 
 def draw_ceiling():
@@ -520,14 +572,28 @@ def setup_lighting():
 
 book_colors = [(0.8,0.2,0.2), (0.2,0.3,0.8), (0.3,0.6,0.3), (0.7,0.5,0.2), (0.5,0.2,0.5), (0.2,0.6,0.6)]
 student_shirt_colors = [(0.8,0.2,0.2), (0.2,0.8,0.2), (0.2,0.2,0.8), (0.8,0.8,0.2), (0.8,0.2,0.8), (0.2,0.8,0.8)]
-teacher_path = [np.array([-10, -5]), np.array([10, -5]), np.array([10, 10]), np.array([-10, 10])]
 
-def draw_classroom(animation_time, lights_on, door_angle, teacher_pos, teacher_angle):
+# --- Teacher path to walk through aisles ---
+# Aisle 3 (between col 2 and 3) x = -0.75
+# Aisle 4 (between col 3 and 4) x =  1.75
+teacher_path = [
+    np.array([-10, -5]),  # 0. Start back-left (of front area)
+    np.array([-0.75, -5]), # 1. Walk to front of Aisle 3 (INTERACTION TRIGGER)
+    np.array([-0.75, 11]), # 2. Walk down Aisle 3
+    np.array([1.75, 11]),  # 3. Walk across back to Aisle 4
+    np.array([1.75, -5]),  # 4. Walk up Aisle 4
+    np.array([10, -5]),   # 5. Walk to front-right
+    np.array([10, 10]),   # 6. Walk to back-right
+    np.array([-10, 10]),  # 7. Walk to back-left (loops to start)
+]
+
+# --- MODIFIED: Signature changed to accept student_to_ask_coords ---
+def draw_classroom(animation_time, lights_on, door_angle, teacher_pos, teacher_angle, student_hand_raised, student_to_ask_coords):
     glPushMatrix()
     glRotatef(180, 0, 1, 0)
 
     draw_floor()
-    draw_walls()
+    draw_walls() # This now draws the scene without the left wall
     draw_ceiling()
     draw_door_and_frame(door_angle)
 
@@ -553,7 +619,7 @@ def draw_classroom(animation_time, lights_on, door_angle, teacher_pos, teacher_a
     rows, cols = 5, 6
     start_x, start_z = -7, -4
     spacing_x, spacing_z = 2.5, 3.5
-    
+        
     for row in range(rows):
         for col in range(cols):
             desk_x, desk_z = start_x + col*spacing_x, start_z + row*spacing_z
@@ -564,7 +630,13 @@ def draw_classroom(animation_time, lights_on, door_angle, teacher_pos, teacher_a
             draw_chair(chair_x, 0, chair_z)
             shirt_color_seed = (row * cols + col) % len(student_shirt_colors)
             shirt_color = student_shirt_colors[shirt_color_seed]
-            draw_student(chair_x, 0, chair_z, animation_time + col*300 + row*500, shirt_color)
+            
+            # --- MODIFIED: Check if this is the target student ---
+            is_raising_hand = False
+            if student_hand_raised and (row, col) == student_to_ask_coords:
+                is_raising_hand = True
+                
+            draw_student(chair_x, 0, chair_z, animation_time + col*300 + row*500, shirt_color, is_raising_hand)
 
     draw_projector(0, 5.5, 2)
     draw_teacher(teacher_pos[0], 0, teacher_pos[1], animation_time, teacher_angle)
@@ -589,6 +661,48 @@ def main():
     target_waypoint_index = 1
     teacher_angle = 0.0
     teacher_speed = 0.05
+    
+    # --- MODIFIED: New state machine for sequential interaction ---
+    student_hand_raised = False
+    teacher_wait_start = 0
+    student_to_ask_coords = (None, None)
+    
+    # 0 = on path
+    # 1 = walking to s1 (0,2)
+    # 2 = talking to s1 (0,2)
+    # 3 = walking to s2 (1,2)
+    # 4 = talking to s2 (1,2)
+    # 5 = walking to s3 (1,0)  <-- NEW
+    # 6 = talking to s3 (1,0)  <-- NEW
+    interaction_state = 0 
+    
+    # --- Define student and teacher target positions ---
+    rows, cols = 5, 6
+    start_x, start_z = -7, -4
+    spacing_x, spacing_z = 2.5, 3.5
+    aisle_x_pos_1 = teacher_path[1][0] # Aisle between (2) and (3)
+
+    # Student 1 (0, 2)
+    student_0_row, student_0_col = 0, 2
+    student_0_look_at_pos = np.array([start_x + student_0_col * spacing_x, (start_z + student_0_row * spacing_z) + 0.8])
+    student_0_stand_pos = np.array([aisle_x_pos_1, start_z + student_0_row * spacing_z])
+
+    # Student 2 (1, 2)
+    student_1_row, student_1_col = 1, 2
+    student_1_look_at_pos = np.array([start_x + student_1_col * spacing_x, (start_z + student_1_row * spacing_z) + 0.8])
+    student_1_stand_pos = np.array([aisle_x_pos_1, start_z + student_1_row * spacing_z])
+
+    # --- NEW: Student 3 (1, 0) ---
+    student_2_row, student_2_col = 1, 0
+    student_2_look_at_pos = np.array([start_x + student_2_col * spacing_x, (start_z + student_2_row * spacing_z) + 0.8])
+    # Aisle for (1,0) is between col 0 and 1
+    aisle_x_pos_2 = (start_x + 0 * spacing_x) + (spacing_x / 2.0) # -7 + 1.25 = -5.75
+    student_2_stand_pos = np.array([aisle_x_pos_2, start_z + student_2_row * spacing_z])
+
+    # Temporary targets
+    current_target_stand_pos = None
+    current_target_look_at_pos = None
+
     
     print("=== 3D Classroom Controls ===")
     print("Left Mouse + Drag: Rotate camera\nScroll Wheel: Zoom in/out\nArrow Keys: Rotate camera")
@@ -625,22 +739,130 @@ def main():
         elif not door_open and door_angle > 0: door_angle -= 4
         door_angle = max(0, min(90, door_angle))
         
-        target_pos = teacher_path[target_waypoint_index]
-        direction = target_pos - teacher_pos
-        distance = np.linalg.norm(direction)
-        if distance < teacher_speed:
-            target_waypoint_index = (target_waypoint_index + 1) % len(teacher_path)
-        else:
-            teacher_pos += (direction / distance) * teacher_speed
+        # --- MODIFIED: Teacher Movement and Interaction State Machine ---
         
-        next_target_pos = teacher_path[target_waypoint_index]
-        look_direction = next_target_pos - teacher_pos
-        teacher_angle = -math.degrees(math.atan2(look_direction[1], look_direction[0])) + 90
+        if interaction_state == 0:
+            # --- State 0: On main path ---
+            target_pos = teacher_path[target_waypoint_index]
+            direction = target_pos - teacher_pos
+            distance = np.linalg.norm(direction)
+
+            if distance < teacher_speed:
+                # Arrived at waypoint
+                if target_waypoint_index == 1:
+                    # --- === TRIGGER INTERACTION 1 === ---
+                    interaction_state = 1
+                    student_hand_raised = True
+                    student_to_ask_coords = (student_0_row, student_0_col)
+                    current_target_stand_pos = student_0_stand_pos
+                    current_target_look_at_pos = student_0_look_at_pos
+                    teacher_pos = teacher_path[1] # Snap
+                else:
+                    target_waypoint_index = (target_waypoint_index + 1) % len(teacher_path)
+            else:
+                teacher_pos += (direction / distance) * teacher_speed
+
+        elif interaction_state == 1:
+            # --- State 1: Walking to student 1 (0, 2) ---
+            target_pos = current_target_stand_pos
+            direction = target_pos - teacher_pos
+            distance = np.linalg.norm(direction)
+
+            if distance < teacher_speed:
+                # Arrived at student 1
+                interaction_state = 2
+                teacher_wait_start = pygame.time.get_ticks()
+                teacher_pos = current_target_stand_pos # Snap
+            else:
+                teacher_pos += (direction / distance) * teacher_speed
+
+        elif interaction_state == 2:
+            # --- State 2: Talking to student 1 (0, 2) ---
+            current_time = pygame.time.get_ticks()
+            if current_time - teacher_wait_start > 3000: # Wait 3 sec
+                # --- === TRIGGER INTERACTION 2 === ---
+                interaction_state = 3
+                student_hand_raised = True # Hand stays "up" but now for student 2
+                student_to_ask_coords = (student_1_row, student_1_col)
+                current_target_stand_pos = student_1_stand_pos
+                current_target_look_at_pos = student_1_look_at_pos
+                
+        elif interaction_state == 3:
+            # --- State 3: Walking to student 2 (1, 2) ---
+            target_pos = current_target_stand_pos
+            direction = target_pos - teacher_pos
+            distance = np.linalg.norm(direction)
+
+            if distance < teacher_speed:
+                # Arrived at student 2
+                interaction_state = 4
+                teacher_wait_start = pygame.time.get_ticks()
+                teacher_pos = current_target_stand_pos # Snap
+            else:
+                teacher_pos += (direction / distance) * teacher_speed
+
+        elif interaction_state == 4:
+            # --- State 4: Talking to student 2 (1, 2) ---
+            current_time = pygame.time.get_ticks()
+            if current_time - teacher_wait_start > 3000: # Wait 3 sec
+                # --- === MODIFIED: TRIGGER INTERACTION 3 === ---
+                interaction_state = 5
+                student_hand_raised = True # Hand stays "up" but now for student 3
+                student_to_ask_coords = (student_2_row, student_2_col)
+                current_target_stand_pos = student_2_stand_pos
+                current_target_look_at_pos = student_2_look_at_pos
+                
+        # --- NEW STATES 5 AND 6 ---
+        elif interaction_state == 5:
+            # --- State 5: Walking to student 3 (1, 0) ---
+            target_pos = current_target_stand_pos
+            direction = target_pos - teacher_pos
+            distance = np.linalg.norm(direction)
+
+            if distance < teacher_speed:
+                # Arrived at student 3
+                interaction_state = 6
+                teacher_wait_start = pygame.time.get_ticks()
+                teacher_pos = current_target_stand_pos # Snap
+            else:
+                teacher_pos += (direction / distance) * teacher_speed
+
+        elif interaction_state == 6:
+            # --- State 6: Talking to student 3 (1, 0) ---
+            current_time = pygame.time.get_ticks()
+            if current_time - teacher_wait_start > 3000: # Wait 3 sec
+                # --- === END ALL INTERACTIONS === ---
+                interaction_state = 0
+                student_hand_raised = False
+                student_to_ask_coords = (None, None)
+                # Resume main path
+                target_waypoint_index = 2 # Next waypoint after trigger
+        
+
+        # --- MODIFIED: Teacher Angle (Look) Logic ---
+        if interaction_state == 0:
+            # State 0: On path, look at next waypoint
+            next_target_pos = teacher_path[target_waypoint_index]
+            look_direction = next_target_pos - teacher_pos
+        elif interaction_state == 1 or interaction_state == 3 or interaction_state == 5:
+            # State 1, 3, 5: Walking to a student, look at stand pos
+            look_direction = current_target_stand_pos - teacher_pos
+        elif interaction_state == 2 or interaction_state == 4 or interaction_state == 6:
+            # State 2, 4, 6: Talking to a student, look at student
+            look_direction = current_target_look_at_pos - teacher_pos
+        
+        # Calculate angle from look direction
+        if np.linalg.norm(look_direction) > 0.01: # Avoid division by zero
+            teacher_angle = -math.degrees(math.atan2(look_direction[1], look_direction[0])) + 90
+        
         
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
         glMatrixMode(GL_PROJECTION); camera.apply_projection()
         glMatrixMode(GL_MODELVIEW); camera.apply_view()
-        draw_classroom(pygame.time.get_ticks(), lights_on, door_angle, teacher_pos, teacher_angle)
+        
+        # --- MODIFIED: Pass the new state to the draw function ---
+        draw_classroom(pygame.time.get_ticks(), lights_on, door_angle, teacher_pos, teacher_angle, student_hand_raised, student_to_ask_coords)
+        
         pygame.display.flip()
         clock.tick(60)
     
@@ -648,4 +870,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
